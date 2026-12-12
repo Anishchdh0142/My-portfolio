@@ -1,3 +1,7 @@
+*{
+    box-sizing: border-box;
+}
+
 body{
     background: linear-gradient(
         135deg,
@@ -9,7 +13,8 @@ body{
     animation: elegantFlow 8s ease infinite;
     color: #333;
     text-align: center;
-    padding: 30px;
+    margin: 0;
+    padding: 24px;
     font-family: 'Poppins', sans-serif;
 }
 
@@ -24,10 +29,19 @@ body{
         background-position: 0% 50%;
     }
 }
+.site-header{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 32px;
+    max-width: 1100px;
+    margin: 0 auto 32px;
+}
+
 h1{
-    font-size: 3.5rem;
+    font-size: clamp(2.25rem, 7vw, 3.5rem);
     color: #5c4033;
-    margin-bottom: 20px;
+    margin: 0;
     animation: fadeSlide 1.2s ease;
 }
 
@@ -42,9 +56,7 @@ h1{
     }
 }
 .profile-container{
-    position: absolute;
-    top: 30px;
-    right: 40px;
+    flex: 0 0 auto;
     background: #b0b0b0;
     padding: 10px;
     border-radius: 20px;
@@ -100,6 +112,7 @@ ul{
     flex-wrap: wrap;
     justify-content: center;
     gap: 15px;
+    padding: 0;
 }
 
 ul li{
@@ -122,4 +135,30 @@ footer{
     padding: 25px;
     border-radius: 20px;
     box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+}
+
+@media (max-width: 600px){
+    body{
+        padding: 16px;
+    }
+
+    .site-header{
+        flex-direction: column;
+        gap: 16px;
+        margin-bottom: 24px;
+    }
+
+    .profile-img{
+        width: 96px;
+        height: 116px;
+    }
+
+    p{
+        padding: 18px;
+        overflow-wrap: anywhere;
+    }
+
+    footer{
+        padding: 20px 16px;
+    }
 }
